@@ -1,0 +1,35 @@
+/build/bin/
+node_modules/
+/frontend/dist/
+/frontend/package.json.md5
+
+# Local XinShell profiles, exported hosts and connection material
+data/
+backgrounds/
+exports/
+backups/
+.ssh/
+.env
+.env.*
+*.json
+!/wails.json
+!/build/windows/info.json
+!/frontend/package.json
+!/frontend/tsconfig.json
+!/frontend/tsconfig.node.json
+!/frontend/wailsjs/runtime/package.json
+known_hosts*
+id_rsa*
+id_ed25519*
+*.pem
+*.ppk
+*.key
+*.pfx
+*.rdp
+*.log
+*.bak
+*.zip
+*.exe
+
+# Local review notes
+/XinShell-*报告-*.md

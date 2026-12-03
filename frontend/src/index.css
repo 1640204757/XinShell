@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+@custom-variant dark (&:where([data-dark="true"], [data-dark="true"] *));
+
+/* ==================== Clean Light & Dark Desktop Tokens ==================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --xs-bg: #F4F6F8;
+  --xs-bg-rgb: 244, 246, 248;
+  --xs-titlebar-rgb: 250, 251, 252;
+  --xs-sidebar-rgb: 245, 247, 250;
+  --xs-panel-rgb: 255, 255, 255;
+  --xs-hover: #EAEFF4;
+  --xs-selected: #E0EAF4;
+  --xs-accent: #4F7CAC;
+  --xs-accent-hover: #3F6A98;
+  --xs-accent-rgb: 79, 124, 172;
+  --xs-text: #22262C;
+  --xs-text-sub: #646D78;
+  --xs-text-muted: #8B949E;
+  --xs-border: #DFE3E8;
+  --xs-border-strong: #CBD2D9;
+  --xs-input-bg: #FFFFFF;
+  --xs-popover-bg: #FFFFFF;
+  --xs-code-bg: #F1F4F7;
+  --xs-track: #E2E7EC;
+  --xs-online: #3D9960;
+  --xs-warn: #C99234;
+  --xs-error: #C6535B;
+  --xs-shadow: 0 8px 24px rgba(18, 24, 34, 0.10), 0 1px 3px rgba(18, 24, 34, 0.06);
+  --xs-scroll: rgba(100, 109, 120, 0.24);
+  --xs-scroll-hover: rgba(100, 109, 120, 0.44);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --xs-bg: #1E1F22;
+  --xs-bg-rgb: 30, 31, 34;
+  --xs-titlebar-rgb: 36, 37, 41;
+  --xs-sidebar-rgb: 37, 38, 42;
+  --xs-panel-rgb: 43, 45, 49;
+  --xs-hover: #34363C;
+  --xs-selected: #3B4250;
+  --xs-accent: #7AA2F7;
+  --xs-accent-hover: #8FB2FA;
+  --xs-accent-rgb: 122, 162, 247;
+  --xs-text: #E6E8EC;
+  --xs-text-sub: #A3A8B3;
+  --xs-text-muted: #7B808C;
+  --xs-border: #383A40;
+  --xs-border-strong: #4A4D56;
+  --xs-input-bg: #232428;
+  --xs-popover-bg: #2B2D31;
+  --xs-code-bg: #1F2024;
+  --xs-track: #3B3D44;
+  --xs-online: #5BB97E;
+  --xs-warn: #DCA94E;
+  --xs-error: #DF6B73;
+  --xs-shadow: 0 10px 28px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.24);
+  --xs-scroll: rgba(163, 168, 179, 0.22);
+  --xs-scroll-hover: rgba(163, 168, 179, 0.40);
+}
+
+:root {
+  --xs-op-titlebar: 1;
+  --xs-op-navrail: 1;
+  --xs-op-hostlist: 1;
+  --xs-op-monitor: 1;
+  --xs-op-terminal: 1;
+  --xs-op-sftp: 1;
+  --xs-op-statusbar: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--xs-bg);
+  color: var(--xs-text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ==================== Per-Region Surface Classes ==================== */
+/* Opacity only applies to background-color, never to text/icon opacity! */
+
+.xs-surf-titlebar {
+  background-color: rgba(var(--xs-titlebar-rgb), var(--xs-op-titlebar));
+}
+
+.xs-surf-navrail {
+  background-color: rgba(var(--xs-sidebar-rgb), var(--xs-op-navrail));
+}
+
+.xs-surf-hostlist {
+  background-color: rgba(var(--xs-sidebar-rgb), var(--xs-op-hostlist));
+}
+
+.xs-surf-monitor {
+  background-color: rgba(var(--xs-sidebar-rgb), var(--xs-op-monitor));
+}
+
+.xs-surf-terminal {
+  background-color: rgba(var(--xs-panel-rgb), var(--xs-op-terminal));
+}
+
+.xs-surf-sftp {
+  background-color: rgba(var(--xs-panel-rgb), var(--xs-op-sftp));
+}
+
+.xs-surf-statusbar {
+  background-color: rgba(var(--xs-titlebar-rgb), var(--xs-op-statusbar));
+}
+
+.xs-panel {
+  background-color: rgba(var(--xs-panel-rgb), var(--xs-op-sftp));
+}
+
+.xs-sidebar {
+  background-color: rgba(var(--xs-sidebar-rgb), var(--xs-op-hostlist));
+}
+
+.xs-popover {
+  background-color: var(--xs-popover-bg);
+  border: 1px solid var(--xs-border-strong);
+  box-shadow: var(--xs-shadow);
+}
+
+.xs-border {
+  border-color: var(--xs-border);
+}
+
+.xs-text {
+  color: var(--xs-text);
+}
+
+.xs-text-sub {
+  color: var(--xs-text-sub);
+}
+
+.xs-text-muted {
+  color: var(--xs-text-muted);
+}
+
+.xs-hover:hover {
+  background-color: var(--xs-hover);
+}
+
+.xs-selected {
+  background-color: var(--xs-selected);
+}
+
+.xs-drag {
+  --wails-draggable: drag;
+}
+
+.xs-no-drag {
+  --wails-draggable: no-drag;
+}
+
+/* Native thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--xs-scroll);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--xs-scroll-hover);
+}
+
+.xterm {
+  padding: 8px 10px;
+  height: 100%;
+}
+
+.xterm-viewport {
+  background-color: transparent !important;
+}
